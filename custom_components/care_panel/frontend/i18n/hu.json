@@ -56,6 +56,7 @@
   "after": "{t} múlva",
   "done": "Kész",
   "not_reached": "Nem elérhető",
+  "who_speaker": "Hangszóró",
   "step_speaker": "A hangszóró kérdez",
   "step_neighbour": "Szomszédok",
   "step_family": "Család",

@@ -56,6 +56,7 @@
   "after": "{t} senare",
   "done": "Klar",
   "not_reached": "Inte nådd",
+  "who_speaker": "Högtalare",
   "step_speaker": "Högtalaren frågar",
   "step_neighbour": "Grannar",
   "step_family": "Familj",

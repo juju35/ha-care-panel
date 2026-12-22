@@ -158,7 +158,7 @@ export class CarePanel extends HTMLElement {
     b("scene", cpBannerSvg(night, !!episode));
     const body = CP_DRAW[tab](c, b);
     const counts = { today: n || "" };
-    const nav = CP_TABS.map((t) => `<button class="tab${t === tab ? " active" : ""}" role="tab" aria-selected="${t === tab}" data-tab="${t}">${cpTe(`tab_${t}`)}${counts[t] ? `<span class="cnt">${cpEsc(counts[t])}</span>` : ""}</button>`).join("");
+    const nav = CP_TABS.map((t) => `<button class="tab${t === tab ? " active" : ""}" role="tab" aria-selected="${t === tab}" data-tab="${t}" title="${cpTe(`tab_${t}`)}"><svg class="i ti" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${CP_TAB_ICONS[t]}"/></svg><span class="tl">${cpTe(`tab_${t}`)}</span>${counts[t] ? `<span class="cnt">${cpEsc(counts[t])}</span>` : ""}</button>`).join("");
     const layout = `<style>${CP_CSS}</style><div class="banner${night ? " night" : ""}"><div class="b" data-b="scene"></div>
       <div class="htext"><ha-menu-button></ha-menu-button><span class="hicon t-${tone}" style="--c:var(--cp-${tone})">${cpIcon(episode ? "alertHome" : "heart", 26)}</span><div class="tt"><div class="trow"><span class="n">${cpEsc(c.settings.name)}</span><div class="b" data-b="status"></div></div><div class="sub b" data-b="sub"></div></div></div>
       <div class="hbtns"><button class="hbtn" data-action="refresh" aria-label="${cpTe("refresh")}" title="${cpTe("refresh")}">${cpIcon("refresh")}</button></div></div>

@@ -56,6 +56,7 @@
   "after": "{t} по-късно",
   "done": "Готово",
   "not_reached": "Няма връзка",
+  "who_speaker": "Високоговорител",
   "step_speaker": "Високоговорителят пита",
   "step_neighbour": "Съседи",
   "step_family": "Семейство",

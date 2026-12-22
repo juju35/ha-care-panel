@@ -71,6 +71,7 @@ export const CP_EN = {
   after: "{t} later",
   done: "Done",
   not_reached: "Not reached",
+  who_speaker: "Speaker",
   step_speaker: "The speaker asks",
   step_neighbour: "Neighbours",
   step_family: "Family",

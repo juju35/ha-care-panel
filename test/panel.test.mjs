@@ -8,7 +8,7 @@ const TABS = ["today", "home", "trends", "medication", "contacts", "settings"];
 Date.now = () => NOW;
 const makeHass = (extra = {}, inv = inventory) => ({
   states,
-  locale: { language: "en", time_format: "24" },
+  locale: { language: "en", time_format: "24", time_zone: "server" },
   config: { time_zone: "Europe/Paris" },
   user: { is_admin: true },
   themes: { darkMode: false },

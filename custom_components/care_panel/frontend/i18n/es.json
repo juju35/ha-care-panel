@@ -56,6 +56,7 @@
   "after": "{t} después",
   "done": "Hecho",
   "not_reached": "No localizado",
+  "who_speaker": "Altavoz",
   "step_speaker": "El altavoz pregunta",
   "step_neighbour": "Vecinos",
   "step_family": "Familia",

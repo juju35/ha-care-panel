@@ -40,7 +40,7 @@ export const CP_CSS = `
 .tabs::-webkit-scrollbar { display:none; }
 .tab { all:unset; flex:none; cursor:pointer; padding:12px 10px 10px; font-size:14px; font-weight:500; color:var(--cp-muted); border-bottom:2px solid transparent; white-space:nowrap; }
 .tab.active { color:var(--primary-text-color); font-weight:700; border-bottom-color:var(--cp-accent); }
-.tab .cnt { font-size:11.5px; font-weight:700; color:var(--cp-warn); margin-inline-start:5px; } .tab .cnt.t-info { color:var(--cp-info); }
+.tab .ti { display:none; } .tab .cnt { font-size:11.5px; font-weight:700; color:var(--cp-warn); margin-inline-start:5px; } .tab .cnt.t-info { color:var(--cp-info); }
 button:focus-visible, input:focus-visible { outline:2px solid var(--cp-accent); outline-offset:2px; }
 main { max-width:1200px; margin:0 auto; padding:18px 16px 32px; container:cp-main / inline-size; }
 main > .b, .col > .b, .grid > .b { min-width:0; }
@@ -61,7 +61,7 @@ main > .b, .col > .b, .grid > .b { min-width:0; }
 .g { flex:1; min-width:0; } .row .n, .task .n { font-size:13.5px; font-weight:600; overflow-wrap:anywhere; } .row .s:not([class*="t-"]), .task .s { color:var(--cp-muted); } .row .s, .task .s { font-size:12.5px; margin-top:1px; } .row > b { font-size:13.5px; white-space:nowrap; }
 .tasks { display:flex; flex-direction:column; gap:8px; } .task { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:10px; border-radius:10px; background:var(--cp-tile); } .task .g { flex:1 1 170px; } .task .acts { margin:0; }
 .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; } .fig { background:var(--cp-tile); border-radius:10px; padding:10px 12px; min-width:0; } .fig span { font-size:12px; color:var(--cp-muted); } .fig b { display:block; font-size:18px; margin-top:2px; overflow-wrap:anywhere; }
+.figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; } .fig { background:var(--cp-tile); border-radius:10px; padding:10px 12px; min-width:0; } .fig span { font-size:12px; color:var(--cp-muted); } .fig b { display:block; font-size:18px; margin-top:2px; overflow-wrap:anywhere; }
 .figs + .rows, .acts + .rows, .figs + .acts { margin-top:10px; }
 .track { display:block; min-width:70px; height:8px; border-radius:4px; overflow:hidden; background:color-mix(in srgb, var(--primary-text-color) 13%, transparent); } .track i { display:block; height:8px; border-radius:4px; background:currentColor; } .row .track { margin-top:6px; max-width:320px; }
 /* Buttons: outlined, never filled */
@@ -84,6 +84,10 @@ a.btn { text-decoration:none; padding-inline-start:8px; } a.btn.round { padding:
 .plan { display:block; width:100%; height:auto; } .plan text { font-size:11.5px; fill:var(--primary-text-color); } .plan .rn { font-size:13px; font-weight:600; }
 .b > .figs .fig b { font-size:19px; } .heat { display:block; width:100%; height:auto; } .heat text { font-size:11.5px; fill:var(--cp-muted); } .heat .on { fill:var(--primary-text-color); font-weight:600; }
 .grid7 { display:grid; grid-template-columns:minmax(70px, 1.6fr) repeat(var(--n), minmax(0, 1fr)); gap:8px 4px; align-items:center; font-size:13px; text-align:center; } .grid7 b { font-size:12px; font-weight:500; color:var(--cp-muted); } .grid7 .nm { text-align:start; overflow-wrap:anywhere; } .grid7 i { font-style:normal; font-weight:700; justify-self:center; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, currentColor 14%, transparent); }
-.row + .form { border-top:1px solid var(--cp-line); } .rows + .form { margin-top:12px; } .field { margin-bottom:10px; max-width:none; } .row .btn { flex:none; } input[type="time"] { max-width:112px; }
+.row + .form { border-top:1px solid var(--cp-line); } .rows + .form { margin-top:12px; } .field { margin-bottom:10px; max-width:none; } .row .btn { flex:none; } input[type="time"] { max-width:132px; }
+/* On a phone: the tabs as round icons, and in an alert what is happening right under it */
+@media (max-width: 620px) { .tabs { justify-content:space-between; padding:8px 12px; } .tab { position:relative; width:42px; height:42px; padding:0; box-sizing:border-box; display:grid; place-items:center; border-radius:50%; border:1px solid var(--cp-line); } .tab.active { color:var(--cp-accent); border-color:var(--cp-accent); } .tab .ti { display:block; }
+  .tab .tl { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .tab .cnt { position:absolute; top:-5px; right:-5px; min-width:17px; margin:0; padding:1px 4px; border-radius:9px; text-align:center; color:#fff; background:var(--error-color, #db4437); } }
+@container cp-main (max-width: 860px) { .split.now { display:flex; flex-direction:column; align-items:stretch; } .split.now .col { display:contents; } .split.now [data-b="state"] { order:-2; } .split.now [data-b="ladder"] { order:-1; } }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 `;

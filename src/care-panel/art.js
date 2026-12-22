@@ -169,8 +169,6 @@ export const cpBannerSvg = (night, alert) => {
     cpFire(k, -254, night);
     cpSideboard(k, -114, night);
     cpBooks(k, 36, night);
-    cpFrame(k, 130, 12, 30, 22, 3, night);
-    cpFrame(k, 172, 20, 20, 17, 0, night);
   });
   k.group({ cls: "cp-window" }, () => cpWindow(k, night));
   cpLamp(k, night, alert);

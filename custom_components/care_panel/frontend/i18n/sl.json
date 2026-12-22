@@ -56,6 +56,7 @@
   "after": "{t} pozneje",
   "done": "Opravljeno",
   "not_reached": "Ni dosegljiv",
+  "who_speaker": "Zvočnik",
   "step_speaker": "Zvočnik vpraša",
   "step_neighbour": "Sosedje",
   "step_family": "Družina",

@@ -56,6 +56,7 @@
   "after": "через {t}",
   "done": "Готово",
   "not_reached": "Не удалось связаться",
+  "who_speaker": "Колонка",
   "step_speaker": "Колонка спрашивает",
   "step_neighbour": "Соседи",
   "step_family": "Семья",

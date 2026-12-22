@@ -56,6 +56,7 @@
   "after": "{t} depois",
   "done": "Feito",
   "not_reached": "Não contactado",
+  "who_speaker": "Coluna",
   "step_speaker": "A coluna pergunta",
   "step_neighbour": "Vizinhos",
   "step_family": "Família",

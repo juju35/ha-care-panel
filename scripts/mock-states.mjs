@@ -60,7 +60,7 @@ export const inventory = {
   taken: Object.fromEntries(days.map((d, i) => [d.d, { am: "08:3" + (i % 9), ...(i < 14 && i !== 11 ? { pm: "19:4" + (i % 9) } : {}) }])),
   events: [
     event("16:10", "quiet", {}, 6), event("16:10", "asked", { step: "speaker" }, 6), event("16:14", "moved", {}, 6),
-    event("07:42", "up"), event("08:31", "dose_taken", { name: "Morning tablets" }), event("10:15", "out"), event("11:05", "back", { since: at("10:15") }),
+    event("07:42", "up"), event("08:35", "dose_taken", { name: "Morning tablets" }), event("10:15", "out"), event("11:05", "back", { since: at("10:15") }),
   ],
   settings: { name: "Grandma's home", phone: "+44 20 7946 0100", admin_only: true, illustration_theme: "auto", badge: true, limit: 2, out_limit: 4, night_from: "22:30", night_to: "07:30", wait_first: 10, wait_family: 15, message: "", contacts, doses, dose_late: 60 },
   sensor: "sensor.care_panel_attention",

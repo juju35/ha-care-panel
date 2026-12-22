@@ -56,6 +56,7 @@
   "after": "pēc {t}",
   "done": "Izdarīts",
   "not_reached": "Nav sasniegts",
+  "who_speaker": "Skaļrunis",
   "step_speaker": "Skaļrunis jautā",
   "step_neighbour": "Kaimiņi",
   "step_family": "Ģimene",

@@ -20,7 +20,7 @@ const cpAgo = (c, at) => {
   return minutes < 60 ? cpT("ago", { t: cpMinutes(minutes) }) : cpWhen(c.hass, at, c.now);
 };
 const cpNames = (c, group) => c.settings.contacts.filter((x) => x.group === group).map((x) => x.name);
-const cpSay = (e) => cpT(`ev_${e.kind}${e.by && ["fine", "going"].includes(e.kind) ? "_by" : ""}`, { name: e.name || "", by: e.by || "", step: e.step ? cpT(`step_${e.step}`) : "" });
+const cpSay = (e) => cpT(`ev_${e.kind}${e.by && ["fine", "going"].includes(e.kind) ? "_by" : ""}`, { name: e.name || "", by: e.by || "", step: e.step ? cpT(e.step === "speaker" ? "who_speaker" : `step_${e.step}`) : "" });
 const cpEventRow = (c, e, when) => {
   const [icon, tone] = CP_EVENT[e.kind] || ["clock", "idle"];
   const sub = e.kind === "back" && e.since ? cpT("was_out", { t: cpMinutes((Date.parse(e.at) - Date.parse(e.since)) / 60000) }) : !["fine", "going"].includes(e.kind) && e.by ? e.by : "";
@@ -122,7 +122,7 @@ export const cpTodayTab = (c, b) => {
   const ladder = cpCard(cpT(inv.episode ? "ladder_now" : "ladder"), inv.episode ? cpTe("began", { t: cpTime(hass, inv.episode.at) }) : "", cpLadder(c));
   const log = cpCard(cpT("her_day"), cpEsc(usual), events.length ? cpRows(events.slice(0, 12).map((e) => cpEventRow(c, e, cpTime(hass, e.at)))) : cpEmpty("no_events"));
   const plan = cpCard(cpT("last_movement"), cpTe("no_camera"), cpPlan(c));
-  return `<div class="split"><div class="col">${b("state", state)}${b("tasks", cpTasks(c))}${b("plan", plan)}${b("figs", figs)}</div><div class="col">${inv.episode ? b("ladder", ladder) : ""}${b("log", log)}${inv.episode ? "" : b("ladder", ladder)}</div></div>`;
+  return `<div class="split${inv.episode ? " now" : ""}"><div class="col">${b("state", state)}${b("tasks", cpTasks(c))}${b("plan", plan)}${b("figs", figs)}</div><div class="col">${inv.episode ? b("ladder", ladder) : ""}${b("log", log)}${inv.episode ? "" : b("ladder", ladder)}</div></div>`;
 };
 
 // ── Home ──
@@ -131,7 +131,7 @@ export const cpHomeTab = (c, b) => {
   const { roles } = inv;
   const st = (id) => hass.states[id];
   const nameOf = (id) => st(id)?.attributes?.friendly_name || id;
-  const more = (id) => cpBtn(cpT("details"), "clock", { action: "more", entity: id }, { wide: false });
+  const more = (id) => cpBtn(cpT("details"), "trends", { action: "more", entity: id }, { wide: false });
   const line = (id, icons, tones, words) => {
     if (!cpValid(st(id))) return cpRow(icons[0], "warn", nameOf(id), cpTe("no_answer"), more(id));
     const on = st(id).state === "on";

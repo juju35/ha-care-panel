@@ -56,6 +56,7 @@
   "after": "{t} αργότερα",
   "done": "Έγινε",
   "not_reached": "Δεν βρέθηκε",
+  "who_speaker": "Ηχείο",
   "step_speaker": "Το ηχείο ρωτά",
   "step_neighbour": "Γείτονες",
   "step_family": "Οικογένεια",

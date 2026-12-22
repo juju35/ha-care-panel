@@ -13,7 +13,7 @@ const F = 'fill="var(--cp-card)" stroke="var(--cp-muted)" stroke-width="1.2"';
 const CP_FURNITURE = {
   bedroom: (w, h) => `<rect x="12" y="${h - 56}" width="70" height="46" rx="4" ${F}/><rect x="16" y="${h - 51}" width="16" height="36" rx="4" ${F}/><path d="M44 ${h - 56}V${h - 10}" stroke="var(--cp-muted)"/>`,
   bathroom: (w, h) => `<rect x="${w - 48}" y="${h - 48}" width="38" height="38" rx="8" ${F}/><circle cx="20" cy="${h - 24}" r="8.500" ${F}/>`,
-  kitchen: (w, h) => `<rect x="10" y="${h - 28}" width="${Math.min(110, w - 60)}" height="18" ${F}/><circle cx="24" cy="${h - 19}" r="4.500" ${F}/><circle cx="38" cy="${h - 19}" r="4.500" ${F}/><circle cx="${w - 26}" cy="${h - 38}" r="14" ${F}/>`,
+  kitchen: (w, h) => `<rect x="10" y="${h - 28}" width="${Math.min(110, w - 60)}" height="18" ${F}/><circle cx="24" cy="${h - 19}" r="4.500" ${F}/><circle cx="38" cy="${h - 19}" r="4.500" ${F}/><circle cx="${w - 26}" cy="${h - 30}" r="13" ${F}/>`,
   living: (w, h) => `<rect x="14" y="${h - 34}" width="92" height="22" rx="6" ${F}/><rect x="34" y="${h - 58}" width="50" height="15" rx="3" ${F}/><rect x="${Math.min(w - 44, 126)}" y="${h - 50}" width="30" height="30" rx="8" ${F}/>`,
   hall: (w, h) => `<rect x="${w - 70}" y="${h - 20}" width="56" height="9" ${F}/>`,
   other: (w, h) => `<rect x="14" y="${h - 36}" width="44" height="24" rx="4" ${F}/>`,
@@ -53,9 +53,9 @@ export const cpPlanSvg = (rooms, here, { alert, seen, fresh, outside }) => {
     .join("");
   const spot = outside ? null : places.find((p) => p.room.id === here);
   const tone = `var(--cp-${alert ? "bad" : "good"})`;
-  const [cx, cy] = spot ? [spot.x + spot.w - 24, spot.y + 58] : [0, 0];
+  const [cx, cy] = spot ? [spot.x + spot.w - 24, spot.y + 52] : [0, 0];
   const who = spot
-    ? `<circle class="cp-here" cx="${cx.toFixed(1)}" cy="${cy}" r="20" fill="${tone}" opacity=".22"/><circle cx="${cx.toFixed(1)}" cy="${cy}" r="12" fill="${tone}" stroke="var(--cp-card)" stroke-width="2.500"/><path d="${CP_PATHS.account}" fill="var(--cp-card)" transform="translate(${(cx - 8).toFixed(1)} ${cy - 8.5}) scale(.67)"/>`
+    ? `<circle class="cp-here" cx="${cx.toFixed(1)}" cy="${cy}" r="17" fill="${tone}" opacity=".22"/><circle cx="${cx.toFixed(1)}" cy="${cy}" r="12" fill="${tone}" stroke="var(--cp-card)" stroke-width="2.500"/><path d="${CP_PATHS.account}" fill="var(--cp-card)" transform="translate(${(cx - 8).toFixed(1)} ${cy - 8.5}) scale(.67)"/>`
     : "";
   return `<svg class="plan" viewBox="0 0 460 ${height}" role="img" aria-label="${cpEsc(cpT("plan"))}">${rects}${who}</svg>`;
 };

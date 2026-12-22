@@ -56,6 +56,7 @@
   "after": "{t} później",
   "done": "Zrobione",
   "not_reached": "Nie udało się",
+  "who_speaker": "Głośnik",
   "step_speaker": "Głośnik pyta",
   "step_neighbour": "Sąsiedzi",
   "step_family": "Rodzina",
