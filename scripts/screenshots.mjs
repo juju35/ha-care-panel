@@ -1,6 +1,9 @@
 // Renders the sidebar panel with mock data (scripts/mock-states.mjs) and saves the README screenshots.
 // Usage: npm run screenshots (CHROMIUM_PATH=/path/to/chrome to use an installed browser)
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { alertInventory, alertStates, inventory, mockWS, NOW, states } from "./mock-states.mjs";
@@ -38,6 +41,18 @@ export const shots = [
   { file: "panel-alert", tab: "today", width: 1280, scene: "alert" },
   { file: "panel-phone", tab: "today", width: 390 },
   { file: "panel-phone-alert", tab: "today", width: 390, scene: "alert" },
+].flatMap((s) => [
+  { ...s, theme: "light" },
+  { ...s, file: `${s.file}-dark`, theme: "dark" },
+]);
+
+// The animations: the top bar calm and in an alert, and the halo of the last movement on the plan
+const GIF_MS = 3000;
+const GIF_FPS = 15;
+export const gifs = [
+  { file: "banner-calm", tab: "today", width: 1280, part: ".banner" },
+  { file: "banner-alert", tab: "today", width: 1280, scene: "alert", part: ".banner" },
+  { file: "plan-here", tab: "today", width: 1280, part: '[data-b="plan"]' },
 ].flatMap((s) => [
   { ...s, theme: "light" },
   { ...s, file: `${s.file}-dark`, theme: "dark" },
@@ -112,6 +127,38 @@ for (const s of shots.filter((x) => !only.length || only.includes(x.file))) {
   // Rewritten only when the pixels change: an identical picture never shows up as a modified file.
   const written = writeIfChanged(`${out}${s.file}.png`, png);
   console.log(`screenshots/${s.file}.png${written ? "" : " (unchanged)"}`);
+  await page.close();
+}
+
+// Each CSS animation goes through whole cycles of its own in GIF_MS, set frame by frame (never the clock): it loops
+// without a jump, and every run gives the same frames.
+const frame = (page, part) =>
+  page.evaluate(
+    ({ part, ms }) => {
+      for (const a of document.querySelector("care-panel").shadowRoot.getAnimations()) {
+        a.pause();
+        const d = a.effect.getComputedTiming().duration;
+        a.currentTime = part * Math.max(1, Math.round(ms / d)) * d;
+      }
+    },
+    { part, ms: GIF_MS },
+  );
+
+for (const s of gifs.filter((x) => !only.length || only.includes(x.file))) {
+  const page = await open(s);
+  const clip = await page.locator(`care-panel ${s.part}`).first().boundingBox();
+  const dir = mkdtempSync(join(tmpdir(), "care-"));
+  const frames = Math.round((GIF_MS / 1000) * GIF_FPS);
+  for (let i = 0; i < frames; i++) {
+    await frame(page, i / frames);
+    writeFileSync(join(dir, `${String(i).padStart(3, "0")}.png`), await page.screenshot({ clip, animations: "allow" }));
+  }
+  const gif = join(dir, "out.gif");
+  const filter = `scale=${Math.min(1200, Math.round(clip.width * 2))}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none`;
+  execFileSync("ffmpeg", ["-loglevel", "error", "-framerate", String(GIF_FPS), "-i", join(dir, "%03d.png"), "-vf", filter, "-fflags", "+bitexact", "-flags:v", "+bitexact", "-loop", "0", gif]);
+  const written = writeIfChanged(`${out}${s.file}.gif`, readFileSync(gif));
+  console.log(`screenshots/${s.file}.gif${written ? "" : " (unchanged)"}`);
+  rmSync(dir, { recursive: true, force: true });
   await page.close();
 }
 

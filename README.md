@@ -12,14 +12,27 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/custom_components/care_panel/brand/icon.png" alt="Care Panel" width="120"></p>
 
+<p align="center">
+  <a href="https://csa-iot.org/all-solutions/matter/"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/matter.png" alt="Matter" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.home-assistant.io/integrations/zha/"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zha.png" alt="ZHA" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.zigbee2mqtt.io"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zigbee2mqtt.png" alt="Zigbee2MQTT" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.z-wave.com"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zwave_js.png" alt="Z-Wave" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.philips-hue.com"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/hue.png" alt="Philips Hue" height="48"></a>&nbsp;&nbsp;
+  <a href="https://esphome.io"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/esphome.png" alt="ESPHome" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.shelly.com"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/shelly.png" alt="Shelly" height="48"></a>&nbsp;&nbsp;
+  <a href="https://www.sonos.com"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/sonos.png" alt="Sonos" height="48"></a>
+</p>
+
 Home Assistant integration that adds a panel to the sidebar to **watch over someone who lives alone, without a camera**: the last movement on the plan of the home, the day as it goes, who is asked when it stays quiet for too long, the outings, the medication and what changes over the weeks. It uses the motion and door sensors you already have, and stays in your Home Assistant.
 
 > [!IMPORTANT]
 > This is a help between people who know each other. **It is not a medical alarm nor a monitored service**: it depends on power, the internet, sensors and a phone nearby. Set it up with the person who lives there, and with their agreement.
 
-<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-today.png" alt="Today tab" width="600"></p>
-
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-care-panel&category=integration)
+
+| A quiet afternoon | No movement for too long |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-today.png" alt="Today tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-alert.png" alt="Today tab during an alert" width="400"> |
 
 ## Features
 
@@ -58,6 +71,22 @@ After 2 hours without a movement by day (yours to change):
 - **No motion sensor answers** for 15 minutes: the family is told that nobody is watching
 - **A restart** of Home Assistant keeps the count and the alert going on; the first check waits for 15 minutes
 
+### What it tells you
+
+Counted on the panel's sidebar item, red for what is urgent:
+
+| Alert | When | Who is told |
+|---|---|---|
+| No movement, out for too long | Past its limit | The speaker, then the neighbours, then the family |
+| Fall, call for help, smoke or gas | At once | Everyone |
+| Nobody is watching | No motion sensor has answered for 15 minutes | The family |
+| Medication not taken | Past its delay | The family, once |
+| Sensor that does not answer, battery at 15 % or less, no motion sensor, nobody to tell | As long as it lasts | Only shown in the panel |
+
+### On a phone
+
+The tabs become icons, and during an alert what is happening comes right under it. The panel opens in the Home Assistant app like any page of the sidebar; the header folds as you scroll.
+
 ## Supported integrations
 
 The panel is not tied to a brand: it works with any integration providing these entities.
@@ -71,6 +100,19 @@ The panel is not tied to a brand: it works with any integration providing these 
 | Safety | Smoke, gas and carbon monoxide `binary_sensor`, battery [`sensor`](https://www.home-assistant.io/integrations/sensor/) |
 | Medication | A `binary_sensor`, a `button` or an `event` that says a dose is taken |
 | Telling people | [Mobile App](https://www.home-assistant.io/integrations/mobile_app/), or any other [`notify`](https://www.home-assistant.io/integrations/notify/) action (without the buttons) |
+
+Among them:
+
+| | Integration | What it brings |
+|:---:|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/matter.png" alt="Matter" width="16"> | [Matter](https://www.home-assistant.io/integrations/matter/) (built in) | Motion, occupancy, door and smoke sensors, buttons |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zha.png" alt="ZHA" width="16"> | [ZHA](https://www.home-assistant.io/integrations/zha/) (built in) | Motion, occupancy, door and smoke sensors, buttons |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zigbee2mqtt.png" alt="Zigbee2MQTT" width="16"> | [Zigbee2MQTT](https://www.zigbee2mqtt.io) | Motion, occupancy, door and smoke sensors, buttons |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/zwave_js.png" alt="Z-Wave" width="16"> | [Z-Wave](https://www.home-assistant.io/integrations/zwave_js/) (built in) | Motion, door and smoke sensors |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/hue.png" alt="Philips Hue" width="16"> | [Philips Hue](https://www.home-assistant.io/integrations/hue/) (built in) | Motion sensors and buttons |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/esphome.png" alt="ESPHome" width="16"> | [ESPHome](https://www.home-assistant.io/integrations/esphome/) (built in) | Presence radars, buttons and voice assistants you make yourself |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/shelly.png" alt="Shelly" width="16"> | [Shelly](https://www.home-assistant.io/integrations/shelly/) (built in) | Motion, door and smoke sensors, buttons |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/images/sonos.png" alt="Sonos" width="16"> | [Sonos](https://www.home-assistant.io/integrations/sonos/) (built in) | A speaker for the question asked aloud |
 
 ## Prerequisites
 
@@ -109,6 +151,24 @@ Then **Settings → Devices & services → Add integration → Care Panel**: cho
 1. Give each motion sensor an **area**: it is a room of the plan, and its name gives its furniture
 2. Open **Settings → Devices & services → Care Panel → Configure** to pick the speaker, the fall sensors and the call buttons: they are never guessed. The rest is found from the device classes and the names, and can be picked there too. A camera is never used
 3. In the panel, add the **contacts**, then **send a test**. Until someone can be told, the panel says so
+
+### Options
+
+All optional, under **Configure**. A field left empty keeps what the panel finds.
+
+| Option | Found by itself | Description |
+|---|:---:|---|
+| Name, rooms | ✅ | The rooms to watch; none: every room with a motion sensor |
+| Motion sensors | ✅ | Those that count as a movement in the home |
+| Front door sensor | ✅ | Tells the outings |
+| Fall sensors | — | Tell everyone at once |
+| Call buttons | — | Tell everyone at once |
+| Smoke detectors | ✅ | Smoke, gas and carbon monoxide |
+| Batteries | ✅ | Those of the sensors watched |
+| Speaker | — | The voice assistant or the media player that asks aloud |
+| Voice (text to speech) | ✅ | Needed by a media player only |
+
+### Settings
 
 The panel's **Settings** tab, for administrators:
 
@@ -150,27 +210,61 @@ automation:
           area_id: hall
 ```
 
+### Diagnostics
+
+To report a problem, download the diagnostics from **Settings → Devices & services → Care Panel → ⋮ → Download diagnostics** and attach them to the issue. They hold no name, no phone number and no hour of a movement.
+
 ## Screenshots
 
 The panel of the sidebar, at `/care`.
+
+### Today, and an alert
 
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-today.png" alt="Today tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-today-dark.png" alt="Today tab, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-alert.png" alt="Today tab during an alert" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-alert-dark.png" alt="Today tab during an alert, dark" width="400"> |
+
+### Home and trends
+
+| Light | Dark |
+|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-home.png" alt="Home tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-home-dark.png" alt="Home tab, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-trends.png" alt="Trends tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-trends-dark.png" alt="Trends tab, dark" width="400"> |
+
+### Medication, contacts and settings
+
+| Light | Dark |
+|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-medication.png" alt="Medication tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-medication-dark.png" alt="Medication tab, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-contacts.png" alt="Contacts tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-contacts-dark.png" alt="Contacts tab, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-settings.png" alt="Settings tab" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-settings-dark.png" alt="Settings tab, dark" width="400"> |
+
+### On a phone
+
+| Light | Dark |
+|---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-phone.png" alt="Today tab on a phone" width="240"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-phone-dark.png" alt="Today tab on a phone, dark" width="240"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-phone-alert.png" alt="An alert on a phone" width="240"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/panel-phone-alert-dark.png" alt="An alert on a phone, dark" width="240"> |
+
+### Animations
+
+**Top bar**: the fire burns and the tea steams when all is well; during an alert the telephone rings. **Plan**: a halo beats around the last place where someone moved. All still when the system asks for reduced motion.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/banner-calm.gif" alt="Top bar, all is well" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/banner-calm-dark.gif" alt="Top bar, all is well, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/banner-alert.gif" alt="Top bar during an alert" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/banner-alert-dark.gif" alt="Top bar during an alert, dark" width="400"> |
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/plan-here.gif" alt="The last movement on the plan" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-care-panel/main/screenshots/plan-here-dark.gif" alt="The last movement on the plan, dark" width="400"> |
 
 ## How it works
 
 The integration follows the motion and door sensors as they change, and reads its rules every 30 seconds. A sensor that comes back from a silence is not a movement. Movements are only counted: what is kept, in Home Assistant's own storage, is the last movement of each room, 35 days of movements by hour, the last 300 events and the medication taken. Nothing leaves your Home Assistant but the notifications you ask for, and removing the integration deletes it all.
 
-The panel asks the integration for this over a WebSocket command, which refuses anyone who is not an administrator while that setting is on. The diagnostics hold no name, no phone number and no hour of a movement.
+The panel asks the integration for this over a WebSocket command, which refuses anyone who is not an administrator while that setting is on.
 
 To debug:
 
