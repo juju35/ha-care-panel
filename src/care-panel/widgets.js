@@ -21,4 +21,3 @@ export const cpFigs = (figs) => {
 export const cpStepper = (value, data, less, more) => `<span class="step">${cpBtn(less, "minus", { ...data, by: -1 }, { wide: false })}<b>${cpEsc(value)}</b>${cpBtn(more, "plus", { ...data, by: 1 }, { wide: false })}</span>`;
 export const cpSwitch = (on, label, data) => `<button class="sw${on ? " on" : ""}" role="switch" aria-checked="${!!on}" aria-label="${cpEsc(label)}"${Object.entries(data).map(([k, v]) => ` data-${k}="${cpEsc(typeof v === "object" ? JSON.stringify(v) : v)}"`).join("")}><i></i></button>`;
 export const cpEmpty = (key) => `<p class="empty">${cpTe(key)}</p>`;
-
