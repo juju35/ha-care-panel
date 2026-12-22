@@ -21,7 +21,7 @@ const cpAgo = (c, at) => {
 };
 const cpNames = (c, group) => c.settings.contacts.filter((x) => x.group === group).map((x) => x.name);
 const cpSay = (e) => cpT(`ev_${e.kind}${e.by && ["fine", "going"].includes(e.kind) ? "_by" : ""}`, { name: e.name || "", by: e.by || "", step: e.step ? cpT(e.step === "speaker" ? "who_speaker" : `step_${e.step}`) : "" });
-const cpEventRow = (c, e, when) => {
+const cpEventRow = (e, when) => {
   const [icon, tone] = CP_EVENT[e.kind] || ["clock", "idle"];
   const sub = e.kind === "back" && e.since ? cpT("was_out", { t: cpMinutes((Date.parse(e.at) - Date.parse(e.since)) / 60000) }) : !["fine", "going"].includes(e.kind) && e.by ? e.by : "";
   return `<div class="row">${cpDot(icon, tone, 32)}<div class="g"><div class="n">${cpEsc(cpSay(e))}</div>${sub ? `<div class="s">${cpEsc(sub)}</div>` : ""}</div><b>${cpEsc(when)}</b></div>`;
@@ -120,7 +120,7 @@ export const cpTodayTab = (c, b) => {
     temperature === null ? "" : cpFig(here.name, cpDegrees(hass, temperature)),
   ]);
   const ladder = cpCard(cpT(inv.episode ? "ladder_now" : "ladder"), inv.episode ? cpTe("began", { t: cpTime(hass, inv.episode.at) }) : "", cpLadder(c));
-  const log = cpCard(cpT("her_day"), cpEsc(usual), events.length ? cpRows(events.slice(0, 12).map((e) => cpEventRow(c, e, cpTime(hass, e.at)))) : cpEmpty("no_events"));
+  const log = cpCard(cpT("her_day"), cpEsc(usual), events.length ? cpRows(events.slice(0, 12).map((e) => cpEventRow(e, cpTime(hass, e.at)))) : cpEmpty("no_events"));
   const plan = cpCard(cpT("last_movement"), cpTe("no_camera"), cpPlan(c));
   return `<div class="split${inv.episode ? " now" : ""}"><div class="col">${b("state", state)}${b("tasks", cpTasks(c))}${b("plan", plan)}${b("figs", figs)}</div><div class="col">${inv.episode ? b("ladder", ladder) : ""}${b("log", log)}${inv.episode ? "" : b("ladder", ladder)}</div></div>`;
 };
@@ -199,7 +199,7 @@ export const cpTrendsTab = (c, b) => {
     cpFig(cpT("nights_up"), cpFmt(hass, cpMean(week.map((d) => d.night)))),
   ]);
   const alerts = inv.events.filter((e) => CP_KINDS[e.kind] || ["going", "fine", "moved", "blind", "failed", "asked", "again"].includes(e.kind)).reverse();
-  return `<div class="split even"><div class="col">${b("heat", cpCard(cpT("by_hour"), cpTe("last_days", { n: week.length }), cpHeat(c, week)))}${b("tfigs", figs)}</div><div class="col">${b("odd", cpCard(cpT("remarks"), "", remarks))}${b("alerts", cpCard(cpT("alerts"), "", alerts.length ? cpRows(alerts.slice(0, 20).map((e) => cpEventRow(c, e, cpWhen(hass, e.at, c.now)))) : cpEmpty("no_alerts")))}</div></div>`;
+  return `<div class="split even"><div class="col">${b("heat", cpCard(cpT("by_hour"), cpTe("last_days", { n: week.length }), cpHeat(c, week)))}${b("tfigs", figs)}</div><div class="col">${b("odd", cpCard(cpT("remarks"), "", remarks))}${b("alerts", cpCard(cpT("alerts"), "", alerts.length ? cpRows(alerts.slice(0, 20).map((e) => cpEventRow(e, cpWhen(hass, e.at, c.now)))) : cpEmpty("no_alerts")))}</div></div>`;
 };
 
 // ── Medication ──

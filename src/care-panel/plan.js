@@ -11,12 +11,12 @@ const F = 'fill="var(--cp-card)" stroke="var(--cp-muted)" stroke-width="1.2"';
 
 // Furniture against the foot of a room of w × h
 const CP_FURNITURE = {
-  bedroom: (w, h) => `<rect x="12" y="${h - 56}" width="70" height="46" rx="4" ${F}/><rect x="16" y="${h - 51}" width="16" height="36" rx="4" ${F}/><path d="M44 ${h - 56}V${h - 10}" stroke="var(--cp-muted)"/>`,
+  bedroom: (_w, h) => `<rect x="12" y="${h - 56}" width="70" height="46" rx="4" ${F}/><rect x="16" y="${h - 51}" width="16" height="36" rx="4" ${F}/><path d="M44 ${h - 56}V${h - 10}" stroke="var(--cp-muted)"/>`,
   bathroom: (w, h) => `<rect x="${w - 48}" y="${h - 48}" width="38" height="38" rx="8" ${F}/><circle cx="20" cy="${h - 24}" r="8.500" ${F}/>`,
   kitchen: (w, h) => `<rect x="10" y="${h - 28}" width="${Math.min(110, w - 60)}" height="18" ${F}/><circle cx="24" cy="${h - 19}" r="4.500" ${F}/><circle cx="38" cy="${h - 19}" r="4.500" ${F}/><circle cx="${w - 26}" cy="${h - 30}" r="13" ${F}/>`,
   living: (w, h) => `<rect x="14" y="${h - 34}" width="92" height="22" rx="6" ${F}/><rect x="34" y="${h - 58}" width="50" height="15" rx="3" ${F}/><rect x="${Math.min(w - 44, 126)}" y="${h - 50}" width="30" height="30" rx="8" ${F}/>`,
   hall: (w, h) => `<rect x="${w - 70}" y="${h - 20}" width="56" height="9" ${F}/>`,
-  other: (w, h) => `<rect x="14" y="${h - 36}" width="44" height="24" rx="4" ${F}/>`,
+  other: (_w, h) => `<rect x="14" y="${h - 36}" width="44" height="24" rx="4" ${F}/>`,
 };
 
 /** The places of the rooms: rows of three at most, the width shared by their sizes. */

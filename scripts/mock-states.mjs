@@ -57,7 +57,7 @@ export const inventory = {
   ladder: [{ step: "speaker", after: 0 }, { step: "neighbour", after: 10 }, { step: "family", after: 25 }],
   days,
   usual: { days: 14, up: 455, hours: HOURS },
-  taken: Object.fromEntries(days.map((d, i) => [d.d, { am: "08:3" + (i % 9), ...(i < 14 && i !== 11 ? { pm: "19:4" + (i % 9) } : {}) }])),
+  taken: Object.fromEntries(days.map((d, i) => [d.d, { am: `08:3${i % 9}`, ...(i < 14 && i !== 11 ? { pm: `19:4${i % 9}` } : {}) }])),
   events: [
     event("16:10", "quiet", {}, 6), event("16:10", "asked", { step: "speaker" }, 6), event("16:14", "moved", {}, 6),
     event("07:42", "up"), event("08:35", "dose_taken", { name: "Morning tablets" }), event("10:15", "out"), event("11:05", "back", { since: at("10:15") }),
