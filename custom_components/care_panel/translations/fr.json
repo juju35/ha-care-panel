@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Choisissez les pièces à suivre. Laissé vide, toutes celles qui ont un détecteur de mouvement.",
+        "data": {
+          "name": "Nom",
+          "areas": "Pièces"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Un champ laissé vide garde ce que le panneau trouve tout seul.",
+        "menu_options": {
+          "home": "Logement",
+          "sensors": "Capteurs",
+          "speaker": "Enceinte"
+        }
+      },
+      "home": {
+        "title": "Logement",
+        "description": "Choisissez les pièces à suivre. Laissé vide, toutes celles qui ont un détecteur de mouvement.",
+        "data": {
+          "name": "Nom",
+          "areas": "Pièces"
+        }
+      },
+      "sensors": {
+        "title": "Capteurs",
+        "data": {
+          "role__motion": "Détecteurs de mouvement",
+          "role__front_door": "Capteur de la porte d'entrée",
+          "role__falls": "Capteurs de chute",
+          "role__sos": "Boutons d'appel",
+          "role__smoke": "Détecteurs de fumée",
+          "role__batteries": "Batteries"
+        }
+      },
+      "speaker": {
+        "title": "Enceinte",
+        "data": {
+          "role__speaker": "Enceinte",
+          "role__tts": "Voix (synthèse vocale)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Attention",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alertes"
+          },
+          "tasks": {
+            "name": "À voir"
+          },
+          "badge": {
+            "name": "Pastille dans la barre latérale"
+          },
+          "revision": {
+            "name": "Révision"
+          }
+        }
+      },
+      "status": {
+        "name": "État",
+        "state": {
+          "ok": "Tout va bien",
+          "night": "Nuit",
+          "out": "Dehors",
+          "paused": "En pause",
+          "blind": "Aucun capteur ne répond",
+          "alert": "Alerte"
+        }
+      },
+      "last_movement": {
+        "name": "Dernier mouvement"
+      }
+    }
+  }
+}

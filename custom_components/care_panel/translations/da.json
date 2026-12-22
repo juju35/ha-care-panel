@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Vælg de rum, der skal holdes øje med. Tomt: alle rum med en bevægelsessensor.",
+        "data": {
+          "name": "Navn",
+          "areas": "Rum"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel er allerede sat op."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Et tomt felt beholder det, panelet selv finder.",
+        "menu_options": {
+          "home": "Bolig",
+          "sensors": "Sensorer",
+          "speaker": "Højttaler"
+        }
+      },
+      "home": {
+        "title": "Bolig",
+        "description": "Vælg de rum, der skal holdes øje med. Tomt: alle rum med en bevægelsessensor.",
+        "data": {
+          "name": "Navn",
+          "areas": "Rum"
+        }
+      },
+      "sensors": {
+        "title": "Sensorer",
+        "data": {
+          "role__motion": "Bevægelsessensorer",
+          "role__front_door": "Hoveddørens sensor",
+          "role__falls": "Faldsensorer",
+          "role__sos": "Kaldeknapper",
+          "role__smoke": "Røgalarmer",
+          "role__batteries": "Batterier"
+        }
+      },
+      "speaker": {
+        "title": "Højttaler",
+        "data": {
+          "role__speaker": "Højttaler",
+          "role__tts": "Stemme (tekst til tale)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Bemærk",
+        "state_attributes": {
+          "alerts": {
+            "name": "Advarsler"
+          },
+          "tasks": {
+            "name": "Skal ses på"
+          },
+          "badge": {
+            "name": "Mærke i sidebjælken"
+          },
+          "revision": {
+            "name": "Revision"
+          }
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "Alt er godt",
+          "night": "Nat",
+          "out": "Ude",
+          "paused": "På pause",
+          "blind": "Ingen sensor svarer",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Seneste bevægelse"
+      }
+    }
+  }
+}

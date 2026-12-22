@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Kies de kamers om op te letten. Leeg gelaten: elke kamer met een bewegingssensor.",
+        "data": {
+          "name": "Naam",
+          "areas": "Ruimtes"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Een leeg veld behoudt wat het paneel zelf vindt.",
+        "menu_options": {
+          "home": "Woning",
+          "sensors": "Sensoren",
+          "speaker": "Luidspreker"
+        }
+      },
+      "home": {
+        "title": "Woning",
+        "description": "Kies de kamers om op te letten. Leeg gelaten: elke kamer met een bewegingssensor.",
+        "data": {
+          "name": "Naam",
+          "areas": "Ruimtes"
+        }
+      },
+      "sensors": {
+        "title": "Sensoren",
+        "data": {
+          "role__motion": "Bewegingssensoren",
+          "role__front_door": "Sensor van de voordeur",
+          "role__falls": "Valsensoren",
+          "role__sos": "Oproepknoppen",
+          "role__smoke": "Rookmelders",
+          "role__batteries": "Batterijen"
+        }
+      },
+      "speaker": {
+        "title": "Luidspreker",
+        "data": {
+          "role__speaker": "Luidspreker",
+          "role__tts": "Stem (tekst naar spraak)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Let op",
+        "state_attributes": {
+          "alerts": {
+            "name": "Waarschuwingen"
+          },
+          "tasks": {
+            "name": "Aandacht nodig"
+          },
+          "badge": {
+            "name": "Badge in de zijbalk"
+          },
+          "revision": {
+            "name": "Revisie"
+          }
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "Alles is goed",
+          "night": "Nacht",
+          "out": "Buiten",
+          "paused": "Gepauzeerd",
+          "blind": "Geen sensor antwoordt",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Laatste beweging"
+      }
+    }
+  }
+}

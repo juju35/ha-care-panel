@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Alegeți camerele de urmărit. Lăsat gol: toate cele cu senzor de mișcare.",
+        "data": {
+          "name": "Nume",
+          "areas": "Camere"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel este deja configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Un câmp gol păstrează ce găsește panoul singur.",
+        "menu_options": {
+          "home": "Locuință",
+          "sensors": "Senzori",
+          "speaker": "Difuzor"
+        }
+      },
+      "home": {
+        "title": "Locuință",
+        "description": "Alegeți camerele de urmărit. Lăsat gol: toate cele cu senzor de mișcare.",
+        "data": {
+          "name": "Nume",
+          "areas": "Camere"
+        }
+      },
+      "sensors": {
+        "title": "Senzori",
+        "data": {
+          "role__motion": "Senzori de mișcare",
+          "role__front_door": "Senzorul ușii de la intrare",
+          "role__falls": "Senzori de cădere",
+          "role__sos": "Butoane de apel",
+          "role__smoke": "Detectoare de fum",
+          "role__batteries": "Baterii"
+        }
+      },
+      "speaker": {
+        "title": "Difuzor",
+        "data": {
+          "role__speaker": "Difuzor",
+          "role__tts": "Voce (sinteză vocală)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Atenție",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerte"
+          },
+          "tasks": {
+            "name": "De rezolvat"
+          },
+          "badge": {
+            "name": "Insignă în bara laterală"
+          },
+          "revision": {
+            "name": "Revizie"
+          }
+        }
+      },
+      "status": {
+        "name": "Stare",
+        "state": {
+          "ok": "Totul e bine",
+          "night": "Noapte",
+          "out": "Plecat",
+          "paused": "În pauză",
+          "blind": "Niciun senzor nu răspunde",
+          "alert": "Alertă"
+        }
+      },
+      "last_movement": {
+        "name": "Ultima mișcare"
+      }
+    }
+  }
+}

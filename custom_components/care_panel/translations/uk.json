@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Виберіть кімнати для спостереження. Якщо порожньо — усі з датчиком руху.",
+        "data": {
+          "name": "Назва",
+          "areas": "Кімнати"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel уже налаштовано."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Порожнє поле зберігає те, що панель знаходить сама.",
+        "menu_options": {
+          "home": "Житло",
+          "sensors": "Датчики",
+          "speaker": "Колонка"
+        }
+      },
+      "home": {
+        "title": "Житло",
+        "description": "Виберіть кімнати для спостереження. Якщо порожньо — усі з датчиком руху.",
+        "data": {
+          "name": "Назва",
+          "areas": "Кімнати"
+        }
+      },
+      "sensors": {
+        "title": "Датчики",
+        "data": {
+          "role__motion": "Датчики руху",
+          "role__front_door": "Датчик вхідних дверей",
+          "role__falls": "Датчики падіння",
+          "role__sos": "Кнопки виклику",
+          "role__smoke": "Датчики диму",
+          "role__batteries": "Батареї"
+        }
+      },
+      "speaker": {
+        "title": "Колонка",
+        "data": {
+          "role__speaker": "Колонка",
+          "role__tts": "Голос (синтез мовлення)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Увага",
+        "state_attributes": {
+          "alerts": {
+            "name": "Попередження"
+          },
+          "tasks": {
+            "name": "Потребує уваги"
+          },
+          "badge": {
+            "name": "Значок у бічній панелі"
+          },
+          "revision": {
+            "name": "Ревізія"
+          }
+        }
+      },
+      "status": {
+        "name": "Стан",
+        "state": {
+          "ok": "Усе добре",
+          "night": "Ніч",
+          "out": "Поза домом",
+          "paused": "На паузі",
+          "blind": "Жоден датчик не відповідає",
+          "alert": "Тривога"
+        }
+      },
+      "last_movement": {
+        "name": "Останній рух"
+      }
+    }
+  }
+}

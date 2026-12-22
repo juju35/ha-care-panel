@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Izvēlieties uzraugāmās istabas. Ja tukšs, visas ar kustības sensoru.",
+        "data": {
+          "name": "Nosaukums",
+          "areas": "Telpas"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel jau ir iestatīts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Tukšs lauks saglabā to, ko panelis atrod pats.",
+        "menu_options": {
+          "home": "Mājoklis",
+          "sensors": "Sensori",
+          "speaker": "Skaļrunis"
+        }
+      },
+      "home": {
+        "title": "Mājoklis",
+        "description": "Izvēlieties uzraugāmās istabas. Ja tukšs, visas ar kustības sensoru.",
+        "data": {
+          "name": "Nosaukums",
+          "areas": "Telpas"
+        }
+      },
+      "sensors": {
+        "title": "Sensori",
+        "data": {
+          "role__motion": "Kustības sensori",
+          "role__front_door": "Ārdurvju sensors",
+          "role__falls": "Kritiena sensori",
+          "role__sos": "Izsaukuma pogas",
+          "role__smoke": "Dūmu detektori",
+          "role__batteries": "Baterijas"
+        }
+      },
+      "speaker": {
+        "title": "Skaļrunis",
+        "data": {
+          "role__speaker": "Skaļrunis",
+          "role__tts": "Balss (runas sintēze)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Uzmanību",
+        "state_attributes": {
+          "alerts": {
+            "name": "Brīdinājumi"
+          },
+          "tasks": {
+            "name": "Jāapskata"
+          },
+          "badge": {
+            "name": "Nozīmīte sānjoslā"
+          },
+          "revision": {
+            "name": "Pārskatījums"
+          }
+        }
+      },
+      "status": {
+        "name": "Stāvoklis",
+        "state": {
+          "ok": "Viss ir labi",
+          "night": "Nakts",
+          "out": "Ārpus mājām",
+          "paused": "Apturēts",
+          "blind": "Neviens sensors neatbild",
+          "alert": "Trauksme"
+        }
+      },
+      "last_movement": {
+        "name": "Pēdējā kustība"
+      }
+    }
+  }
+}

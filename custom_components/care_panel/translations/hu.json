@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Válassza ki a figyelendő szobákat. Üresen hagyva: minden szoba, ahol van mozgásérzékelő.",
+        "data": {
+          "name": "Név",
+          "areas": "Helyiségek"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "A Care Panel már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Az üres mező megtartja, amit a panel magától talál.",
+        "menu_options": {
+          "home": "Lakás",
+          "sensors": "Érzékelők",
+          "speaker": "Hangszóró"
+        }
+      },
+      "home": {
+        "title": "Lakás",
+        "description": "Válassza ki a figyelendő szobákat. Üresen hagyva: minden szoba, ahol van mozgásérzékelő.",
+        "data": {
+          "name": "Név",
+          "areas": "Helyiségek"
+        }
+      },
+      "sensors": {
+        "title": "Érzékelők",
+        "data": {
+          "role__motion": "Mozgásérzékelők",
+          "role__front_door": "Bejárati ajtó érzékelője",
+          "role__falls": "Esésérzékelők",
+          "role__sos": "Hívógombok",
+          "role__smoke": "Füstérzékelők",
+          "role__batteries": "Elemek"
+        }
+      },
+      "speaker": {
+        "title": "Hangszóró",
+        "data": {
+          "role__speaker": "Hangszóró",
+          "role__tts": "Hang (beszédszintézis)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Figyelem",
+        "state_attributes": {
+          "alerts": {
+            "name": "Riasztások"
+          },
+          "tasks": {
+            "name": "Teendő"
+          },
+          "badge": {
+            "name": "Jelvény az oldalsávon"
+          },
+          "revision": {
+            "name": "Változat"
+          }
+        }
+      },
+      "status": {
+        "name": "Állapot",
+        "state": {
+          "ok": "Minden rendben",
+          "night": "Éjszaka",
+          "out": "Házon kívül",
+          "paused": "Szünetel",
+          "blind": "Egyik érzékelő sem válaszol",
+          "alert": "Riasztás"
+        }
+      },
+      "last_movement": {
+        "name": "Utolsó mozgás"
+      }
+    }
+  }
+}

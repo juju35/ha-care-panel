@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Izberite sobe za spremljanje. Prazno: vse s senzorjem gibanja.",
+        "data": {
+          "name": "Ime",
+          "areas": "Prostori"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel je že nastavljen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Prazno polje ohrani, kar plošča najde sama.",
+        "menu_options": {
+          "home": "Stanovanje",
+          "sensors": "Senzorji",
+          "speaker": "Zvočnik"
+        }
+      },
+      "home": {
+        "title": "Stanovanje",
+        "description": "Izberite sobe za spremljanje. Prazno: vse s senzorjem gibanja.",
+        "data": {
+          "name": "Ime",
+          "areas": "Prostori"
+        }
+      },
+      "sensors": {
+        "title": "Senzorji",
+        "data": {
+          "role__motion": "Senzorji gibanja",
+          "role__front_door": "Tipalo vhodnih vrat",
+          "role__falls": "Senzorji padca",
+          "role__sos": "Gumbi za klic",
+          "role__smoke": "Javljalniki dima",
+          "role__batteries": "Baterije"
+        }
+      },
+      "speaker": {
+        "title": "Zvočnik",
+        "data": {
+          "role__speaker": "Zvočnik",
+          "role__tts": "Glas (sinteza govora)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Pozor",
+        "state_attributes": {
+          "alerts": {
+            "name": "Opozorila"
+          },
+          "tasks": {
+            "name": "Za ureditev"
+          },
+          "badge": {
+            "name": "Značka v stranski vrstici"
+          },
+          "revision": {
+            "name": "Revizija"
+          }
+        }
+      },
+      "status": {
+        "name": "Stanje",
+        "state": {
+          "ok": "Vse je v redu",
+          "night": "Noč",
+          "out": "Zunaj",
+          "paused": "Zaustavljeno",
+          "blind": "Noben senzor se ne odziva",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Zadnje gibanje"
+      }
+    }
+  }
+}

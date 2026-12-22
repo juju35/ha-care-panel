@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Изберете стаите за наблюдение. Ако е празно, всички със сензор за движение.",
+        "data": {
+          "name": "Име",
+          "areas": "Стаи"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel вече е настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Празно поле запазва това, което панелът намира сам.",
+        "menu_options": {
+          "home": "Жилище",
+          "sensors": "Сензори",
+          "speaker": "Високоговорител"
+        }
+      },
+      "home": {
+        "title": "Жилище",
+        "description": "Изберете стаите за наблюдение. Ако е празно, всички със сензор за движение.",
+        "data": {
+          "name": "Име",
+          "areas": "Стаи"
+        }
+      },
+      "sensors": {
+        "title": "Сензори",
+        "data": {
+          "role__motion": "Сензори за движение",
+          "role__front_door": "Сензор на входната врата",
+          "role__falls": "Сензори за падане",
+          "role__sos": "Бутони за повикване",
+          "role__smoke": "Детектори за дим",
+          "role__batteries": "Батерии"
+        }
+      },
+      "speaker": {
+        "title": "Високоговорител",
+        "data": {
+          "role__speaker": "Високоговорител",
+          "role__tts": "Глас (синтез на реч)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Внимание",
+        "state_attributes": {
+          "alerts": {
+            "name": "Предупреждения"
+          },
+          "tasks": {
+            "name": "За внимание"
+          },
+          "badge": {
+            "name": "Значка в страничната лента"
+          },
+          "revision": {
+            "name": "Ревизия"
+          }
+        }
+      },
+      "status": {
+        "name": "Състояние",
+        "state": {
+          "ok": "Всичко е наред",
+          "night": "Нощ",
+          "out": "Навън",
+          "paused": "На пауза",
+          "blind": "Никой сензор не отговаря",
+          "alert": "Тревога"
+        }
+      },
+      "last_movement": {
+        "name": "Последно движение"
+      }
+    }
+  }
+}

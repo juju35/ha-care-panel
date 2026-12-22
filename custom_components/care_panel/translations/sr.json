@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Изаберите просторије за праћење. Ако је празно, све са сензором покрета.",
+        "data": {
+          "name": "Назив",
+          "areas": "Просторије"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel је већ подешен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Празно поље задржава оно што панел сам пронађе.",
+        "menu_options": {
+          "home": "Стан",
+          "sensors": "Сензори",
+          "speaker": "Звучник"
+        }
+      },
+      "home": {
+        "title": "Стан",
+        "description": "Изаберите просторије за праћење. Ако је празно, све са сензором покрета.",
+        "data": {
+          "name": "Назив",
+          "areas": "Просторије"
+        }
+      },
+      "sensors": {
+        "title": "Сензори",
+        "data": {
+          "role__motion": "Сензори покрета",
+          "role__front_door": "Сензор улазних врата",
+          "role__falls": "Сензори пада",
+          "role__sos": "Дугмад за позив",
+          "role__smoke": "Детектори дима",
+          "role__batteries": "Батерије"
+        }
+      },
+      "speaker": {
+        "title": "Звучник",
+        "data": {
+          "role__speaker": "Звучник",
+          "role__tts": "Глас (синтеза говора)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Пажња",
+        "state_attributes": {
+          "alerts": {
+            "name": "Упозорења"
+          },
+          "tasks": {
+            "name": "Треба погледати"
+          },
+          "badge": {
+            "name": "Ознака на бочној траци"
+          },
+          "revision": {
+            "name": "Ревизија"
+          }
+        }
+      },
+      "status": {
+        "name": "Стање",
+        "state": {
+          "ok": "Све је у реду",
+          "night": "Ноћ",
+          "out": "Напољу",
+          "paused": "Паузирано",
+          "blind": "Ниједан сензор не одговара",
+          "alert": "Аларм"
+        }
+      },
+      "last_movement": {
+        "name": "Последњи покрет"
+      }
+    }
+  }
+}

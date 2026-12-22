@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Wählen Sie die Räume, auf die geachtet wird. Leer gelassen: jeder Raum mit einem Bewegungsmelder.",
+        "data": {
+          "name": "Name",
+          "areas": "Räume"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Ein leeres Feld behält, was das Panel selbst findet.",
+        "menu_options": {
+          "home": "Wohnung",
+          "sensors": "Sensoren",
+          "speaker": "Lautsprecher"
+        }
+      },
+      "home": {
+        "title": "Wohnung",
+        "description": "Wählen Sie die Räume, auf die geachtet wird. Leer gelassen: jeder Raum mit einem Bewegungsmelder.",
+        "data": {
+          "name": "Name",
+          "areas": "Räume"
+        }
+      },
+      "sensors": {
+        "title": "Sensoren",
+        "data": {
+          "role__motion": "Bewegungsmelder",
+          "role__front_door": "Sensor der Haustür",
+          "role__falls": "Sturzsensoren",
+          "role__sos": "Rufknöpfe",
+          "role__smoke": "Rauchmelder",
+          "role__batteries": "Batterien"
+        }
+      },
+      "speaker": {
+        "title": "Lautsprecher",
+        "data": {
+          "role__speaker": "Lautsprecher",
+          "role__tts": "Stimme (Sprachausgabe)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Achtung",
+        "state_attributes": {
+          "alerts": {
+            "name": "Warnungen"
+          },
+          "tasks": {
+            "name": "Zu erledigen"
+          },
+          "badge": {
+            "name": "Abzeichen in der Seitenleiste"
+          },
+          "revision": {
+            "name": "Revision"
+          }
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "Alles in Ordnung",
+          "night": "Nacht",
+          "out": "Unterwegs",
+          "paused": "Pausiert",
+          "blind": "Kein Sensor antwortet",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Letzte Bewegung"
+      }
+    }
+  }
+}

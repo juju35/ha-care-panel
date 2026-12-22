@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Scegli le stanze da seguire. Se vuoto, tutte quelle con un sensore di movimento.",
+        "data": {
+          "name": "Nome",
+          "areas": "Stanze"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Un campo vuoto mantiene ciò che il pannello trova da solo.",
+        "menu_options": {
+          "home": "Abitazione",
+          "sensors": "Sensori",
+          "speaker": "Altoparlante"
+        }
+      },
+      "home": {
+        "title": "Abitazione",
+        "description": "Scegli le stanze da seguire. Se vuoto, tutte quelle con un sensore di movimento.",
+        "data": {
+          "name": "Nome",
+          "areas": "Stanze"
+        }
+      },
+      "sensors": {
+        "title": "Sensori",
+        "data": {
+          "role__motion": "Sensori di movimento",
+          "role__front_door": "Sensore della porta d'ingresso",
+          "role__falls": "Sensori di caduta",
+          "role__sos": "Pulsanti di chiamata",
+          "role__smoke": "Rilevatori di fumo",
+          "role__batteries": "Batterie"
+        }
+      },
+      "speaker": {
+        "title": "Altoparlante",
+        "data": {
+          "role__speaker": "Altoparlante",
+          "role__tts": "Voce (sintesi vocale)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Attenzione",
+        "state_attributes": {
+          "alerts": {
+            "name": "Avvisi"
+          },
+          "tasks": {
+            "name": "Da vedere"
+          },
+          "badge": {
+            "name": "Badge nella barra laterale"
+          },
+          "revision": {
+            "name": "Revisione"
+          }
+        }
+      },
+      "status": {
+        "name": "Stato",
+        "state": {
+          "ok": "Tutto bene",
+          "night": "Notte",
+          "out": "Fuori",
+          "paused": "In pausa",
+          "blind": "Nessun sensore risponde",
+          "alert": "Allarme"
+        }
+      },
+      "last_movement": {
+        "name": "Ultimo movimento"
+      }
+    }
+  }
+}

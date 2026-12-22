@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Elija las habitaciones que vigilar. Si se deja vacío, todas las que tengan un sensor de movimiento.",
+        "data": {
+          "name": "Nombre",
+          "areas": "Habitaciones"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Un campo vacío conserva lo que el panel encuentra por sí mismo.",
+        "menu_options": {
+          "home": "Vivienda",
+          "sensors": "Sensores",
+          "speaker": "Altavoz"
+        }
+      },
+      "home": {
+        "title": "Vivienda",
+        "description": "Elija las habitaciones que vigilar. Si se deja vacío, todas las que tengan un sensor de movimiento.",
+        "data": {
+          "name": "Nombre",
+          "areas": "Habitaciones"
+        }
+      },
+      "sensors": {
+        "title": "Sensores",
+        "data": {
+          "role__motion": "Sensores de movimiento",
+          "role__front_door": "Sensor de la puerta de entrada",
+          "role__falls": "Sensores de caída",
+          "role__sos": "Botones de llamada",
+          "role__smoke": "Detectores de humo",
+          "role__batteries": "Baterías"
+        }
+      },
+      "speaker": {
+        "title": "Altavoz",
+        "data": {
+          "role__speaker": "Altavoz",
+          "role__tts": "Voz (texto a voz)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Atención",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alertas"
+          },
+          "tasks": {
+            "name": "Por atender"
+          },
+          "badge": {
+            "name": "Insignia en la barra lateral"
+          },
+          "revision": {
+            "name": "Revisión"
+          }
+        }
+      },
+      "status": {
+        "name": "Estado",
+        "state": {
+          "ok": "Todo va bien",
+          "night": "Noche",
+          "out": "Fuera",
+          "paused": "En pausa",
+          "blind": "Ningún sensor responde",
+          "alert": "Alerta"
+        }
+      },
+      "last_movement": {
+        "name": "Último movimiento"
+      }
+    }
+  }
+}

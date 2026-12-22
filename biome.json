@@ -1,0 +1,22 @@
+{
+  "files": {
+    "includes": ["**/*.js", "**/*.mjs", "!**/dist", "!**/vendor", "!**/node_modules", "!**/*.min.js", "!custom_components/care_panel/frontend/*.js"]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "correctness": { "noInnerDeclarations": "off" },
+      "suspicious": { "noAssignInExpressions": "off" },
+      "performance": { "noDynamicNamespaceImportAccess": "off" }
+    }
+  },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "javascript": { "globals": ["customElements", "HTMLElement"] },
+  "overrides": [
+    {
+      "includes": ["src/care-panel-badge/index.js"],
+      "linter": { "rules": { "correctness": { "noUnusedImports": "off" } } }
+    }
+  ]
+}

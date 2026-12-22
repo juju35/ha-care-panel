@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Vyberte pokoje ke sledování. Prázdné: všechny se senzorem pohybu.",
+        "data": {
+          "name": "Název",
+          "areas": "Místnosti"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel je už nastaven."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Prázdné pole ponechá to, co panel najde sám.",
+        "menu_options": {
+          "home": "Byt",
+          "sensors": "Senzory",
+          "speaker": "Reproduktor"
+        }
+      },
+      "home": {
+        "title": "Byt",
+        "description": "Vyberte pokoje ke sledování. Prázdné: všechny se senzorem pohybu.",
+        "data": {
+          "name": "Název",
+          "areas": "Místnosti"
+        }
+      },
+      "sensors": {
+        "title": "Senzory",
+        "data": {
+          "role__motion": "Senzory pohybu",
+          "role__front_door": "Snímač vchodových dveří",
+          "role__falls": "Senzory pádu",
+          "role__sos": "Volací tlačítka",
+          "role__smoke": "Detektory kouře",
+          "role__batteries": "Baterie"
+        }
+      },
+      "speaker": {
+        "title": "Reproduktor",
+        "data": {
+          "role__speaker": "Reproduktor",
+          "role__tts": "Hlas (syntéza řeči)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Pozor",
+        "state_attributes": {
+          "alerts": {
+            "name": "Upozornění"
+          },
+          "tasks": {
+            "name": "K vyřízení"
+          },
+          "badge": {
+            "name": "Odznak v postranním panelu"
+          },
+          "revision": {
+            "name": "Revize"
+          }
+        }
+      },
+      "status": {
+        "name": "Stav",
+        "state": {
+          "ok": "Vše je v pořádku",
+          "night": "Noc",
+          "out": "Venku",
+          "paused": "Pozastaveno",
+          "blind": "Žádný senzor neodpovídá",
+          "alert": "Poplach"
+        }
+      },
+      "last_movement": {
+        "name": "Poslední pohyb"
+      }
+    }
+  }
+}

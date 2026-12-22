@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Välj rummen att hålla uppsikt över. Tomt: alla rum med en rörelsesensor.",
+        "data": {
+          "name": "Namn",
+          "areas": "Rum"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel är redan konfigurerat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Ett tomt fält behåller det panelen hittar själv.",
+        "menu_options": {
+          "home": "Bostad",
+          "sensors": "Sensorer",
+          "speaker": "Högtalare"
+        }
+      },
+      "home": {
+        "title": "Bostad",
+        "description": "Välj rummen att hålla uppsikt över. Tomt: alla rum med en rörelsesensor.",
+        "data": {
+          "name": "Namn",
+          "areas": "Rum"
+        }
+      },
+      "sensors": {
+        "title": "Sensorer",
+        "data": {
+          "role__motion": "Rörelsesensorer",
+          "role__front_door": "Ytterdörrens sensor",
+          "role__falls": "Fallsensorer",
+          "role__sos": "Larmknappar",
+          "role__smoke": "Rökdetektorer",
+          "role__batteries": "Batterier"
+        }
+      },
+      "speaker": {
+        "title": "Högtalare",
+        "data": {
+          "role__speaker": "Högtalare",
+          "role__tts": "Röst (text till tal)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Obs",
+        "state_attributes": {
+          "alerts": {
+            "name": "Varningar"
+          },
+          "tasks": {
+            "name": "Att se till"
+          },
+          "badge": {
+            "name": "Märke i sidofältet"
+          },
+          "revision": {
+            "name": "Revision"
+          }
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "Allt är bra",
+          "night": "Natt",
+          "out": "Ute",
+          "paused": "Pausad",
+          "blind": "Ingen sensor svarar",
+          "alert": "Larm"
+        }
+      },
+      "last_movement": {
+        "name": "Senaste rörelse"
+      }
+    }
+  }
+}
