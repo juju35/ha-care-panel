@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Choose the rooms to watch. Left empty, every room with a motion sensor is.",
+        "data": {
+          "name": "Name",
+          "areas": "Rooms"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "A field left empty keeps what the panel finds by itself.",
+        "menu_options": {
+          "home": "Home",
+          "sensors": "Sensors",
+          "speaker": "Speaker"
+        }
+      },
+      "home": {
+        "title": "Home",
+        "description": "Choose the rooms to watch. Left empty, every room with a motion sensor is.",
+        "data": {
+          "name": "Name",
+          "areas": "Rooms"
+        }
+      },
+      "sensors": {
+        "title": "Sensors",
+        "data": {
+          "role__motion": "Motion sensors",
+          "role__front_door": "Front door sensor",
+          "role__falls": "Fall sensors",
+          "role__sos": "Call buttons",
+          "role__smoke": "Smoke detectors",
+          "role__batteries": "Batteries"
+        }
+      },
+      "speaker": {
+        "title": "Speaker",
+        "data": {
+          "role__speaker": "Speaker",
+          "role__tts": "Voice (text to speech)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Attention",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerts"
+          },
+          "tasks": {
+            "name": "To see to"
+          },
+          "badge": {
+            "name": "Badge in the sidebar"
+          },
+          "revision": {
+            "name": "Revision"
+          }
+        }
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "All is well",
+          "night": "Night",
+          "out": "Out",
+          "paused": "Paused",
+          "blind": "No sensor answers",
+          "alert": "Alert"
+        }
+      },
+      "last_movement": {
+        "name": "Last movement"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Izaberite prostorije za praćenje. Ako je prazno, sve sa senzorom pokreta.",
+        "data": {
+          "name": "Naziv",
+          "areas": "Prostorije"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel je već podešen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Prazno polje zadržava ono što panel sam pronađe.",
+        "menu_options": {
+          "home": "Stan",
+          "sensors": "Senzori",
+          "speaker": "Zvučnik"
+        }
+      },
+      "home": {
+        "title": "Stan",
+        "description": "Izaberite prostorije za praćenje. Ako je prazno, sve sa senzorom pokreta.",
+        "data": {
+          "name": "Naziv",
+          "areas": "Prostorije"
+        }
+      },
+      "sensors": {
+        "title": "Senzori",
+        "data": {
+          "role__motion": "Senzori pokreta",
+          "role__front_door": "Senzor ulaznih vrata",
+          "role__falls": "Senzori pada",
+          "role__sos": "Dugmad za poziv",
+          "role__smoke": "Detektori dima",
+          "role__batteries": "Baterije"
+        }
+      },
+      "speaker": {
+        "title": "Zvučnik",
+        "data": {
+          "role__speaker": "Zvučnik",
+          "role__tts": "Glas (sinteza govora)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Pažnja",
+        "state_attributes": {
+          "alerts": {
+            "name": "Upozorenja"
+          },
+          "tasks": {
+            "name": "Treba pogledati"
+          },
+          "badge": {
+            "name": "Oznaka na bočnoj traci"
+          },
+          "revision": {
+            "name": "Revizija"
+          }
+        }
+      },
+      "status": {
+        "name": "Stanje",
+        "state": {
+          "ok": "Sve je u redu",
+          "night": "Noć",
+          "out": "Napolju",
+          "paused": "Pauzirano",
+          "blind": "Nijedan senzor ne odgovara",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Poslednji pokret"
+      }
+    }
+  }
+}

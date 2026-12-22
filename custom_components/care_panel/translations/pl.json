@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Wybierz pokoje do obserwowania. Puste: wszystkie z czujnikiem ruchu.",
+        "data": {
+          "name": "Nazwa",
+          "areas": "Pomieszczenia"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Puste pole zachowuje to, co panel znajdzie sam.",
+        "menu_options": {
+          "home": "Mieszkanie",
+          "sensors": "Czujniki",
+          "speaker": "Głośnik"
+        }
+      },
+      "home": {
+        "title": "Mieszkanie",
+        "description": "Wybierz pokoje do obserwowania. Puste: wszystkie z czujnikiem ruchu.",
+        "data": {
+          "name": "Nazwa",
+          "areas": "Pomieszczenia"
+        }
+      },
+      "sensors": {
+        "title": "Czujniki",
+        "data": {
+          "role__motion": "Czujniki ruchu",
+          "role__front_door": "Czujnik drzwi wejściowych",
+          "role__falls": "Czujniki upadku",
+          "role__sos": "Przyciski wezwania",
+          "role__smoke": "Czujniki dymu",
+          "role__batteries": "Baterie"
+        }
+      },
+      "speaker": {
+        "title": "Głośnik",
+        "data": {
+          "role__speaker": "Głośnik",
+          "role__tts": "Głos (synteza mowy)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Uwaga",
+        "state_attributes": {
+          "alerts": {
+            "name": "Alerty"
+          },
+          "tasks": {
+            "name": "Do załatwienia"
+          },
+          "badge": {
+            "name": "Odznaka na pasku bocznym"
+          },
+          "revision": {
+            "name": "Wersja"
+          }
+        }
+      },
+      "status": {
+        "name": "Stan",
+        "state": {
+          "ok": "Wszystko w porządku",
+          "night": "Noc",
+          "out": "Poza domem",
+          "paused": "Wstrzymane",
+          "blind": "Żaden czujnik nie odpowiada",
+          "alert": "Alarm"
+        }
+      },
+      "last_movement": {
+        "name": "Ostatni ruch"
+      }
+    }
+  }
+}

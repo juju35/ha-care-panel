@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Выберите комнаты для наблюдения. Если пусто — все с датчиком движения.",
+        "data": {
+          "name": "Название",
+          "areas": "Комнаты"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Care Panel уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Пустое поле сохраняет то, что панель находит сама.",
+        "menu_options": {
+          "home": "Жильё",
+          "sensors": "Датчики",
+          "speaker": "Колонка"
+        }
+      },
+      "home": {
+        "title": "Жильё",
+        "description": "Выберите комнаты для наблюдения. Если пусто — все с датчиком движения.",
+        "data": {
+          "name": "Название",
+          "areas": "Комнаты"
+        }
+      },
+      "sensors": {
+        "title": "Датчики",
+        "data": {
+          "role__motion": "Датчики движения",
+          "role__front_door": "Датчик входной двери",
+          "role__falls": "Датчики падения",
+          "role__sos": "Кнопки вызова",
+          "role__smoke": "Датчики дыма",
+          "role__batteries": "Батареи"
+        }
+      },
+      "speaker": {
+        "title": "Колонка",
+        "data": {
+          "role__speaker": "Колонка",
+          "role__tts": "Голос (синтез речи)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Внимание",
+        "state_attributes": {
+          "alerts": {
+            "name": "Оповещения"
+          },
+          "tasks": {
+            "name": "Требует внимания"
+          },
+          "badge": {
+            "name": "Значок в боковой панели"
+          },
+          "revision": {
+            "name": "Ревизия"
+          }
+        }
+      },
+      "status": {
+        "name": "Состояние",
+        "state": {
+          "ok": "Всё хорошо",
+          "night": "Ночь",
+          "out": "Вне дома",
+          "paused": "На паузе",
+          "blind": "Ни один датчик не отвечает",
+          "alert": "Тревога"
+        }
+      },
+      "last_movement": {
+        "name": "Последнее движение"
+      }
+    }
+  }
+}

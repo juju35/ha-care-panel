@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Care Panel",
+        "description": "Επιλέξτε τα δωμάτια προς παρακολούθηση. Κενό: όλα όσα έχουν αισθητήρα κίνησης.",
+        "data": {
+          "name": "Όνομα",
+          "areas": "Δωμάτια"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Το Care Panel έχει ήδη ρυθμιστεί."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Care Panel",
+        "description": "Ένα κενό πεδίο κρατά ό,τι βρίσκει μόνος του ο πίνακας.",
+        "menu_options": {
+          "home": "Κατοικία",
+          "sensors": "Αισθητήρες",
+          "speaker": "Ηχείο"
+        }
+      },
+      "home": {
+        "title": "Κατοικία",
+        "description": "Επιλέξτε τα δωμάτια προς παρακολούθηση. Κενό: όλα όσα έχουν αισθητήρα κίνησης.",
+        "data": {
+          "name": "Όνομα",
+          "areas": "Δωμάτια"
+        }
+      },
+      "sensors": {
+        "title": "Αισθητήρες",
+        "data": {
+          "role__motion": "Αισθητήρες κίνησης",
+          "role__front_door": "Αισθητήρας κύριας εισόδου",
+          "role__falls": "Αισθητήρες πτώσης",
+          "role__sos": "Κουμπιά κλήσης",
+          "role__smoke": "Ανιχνευτές καπνού",
+          "role__batteries": "Μπαταρίες"
+        }
+      },
+      "speaker": {
+        "title": "Ηχείο",
+        "data": {
+          "role__speaker": "Ηχείο",
+          "role__tts": "Φωνή (σύνθεση ομιλίας)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "attention": {
+        "name": "Προσοχή",
+        "state_attributes": {
+          "alerts": {
+            "name": "Ειδοποιήσεις"
+          },
+          "tasks": {
+            "name": "Προς τακτοποίηση"
+          },
+          "badge": {
+            "name": "Σήμα στην πλαϊνή μπάρα"
+          },
+          "revision": {
+            "name": "Αναθεώρηση"
+          }
+        }
+      },
+      "status": {
+        "name": "Κατάσταση",
+        "state": {
+          "ok": "Όλα καλά",
+          "night": "Νύχτα",
+          "out": "Εκτός",
+          "paused": "Σε παύση",
+          "blind": "Κανένας αισθητήρας δεν απαντά",
+          "alert": "Συναγερμός"
+        }
+      },
+      "last_movement": {
+        "name": "Τελευταία κίνηση"
+      }
+    }
+  }
+}

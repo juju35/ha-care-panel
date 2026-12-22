@@ -1,0 +1,30 @@
+{
+  "domain": "care_panel",
+  "name": "Care Panel",
+  "after_dependencies": [
+    "assist_satellite",
+    "media_player",
+    "mobile_app",
+    "notify",
+    "tts"
+  ],
+  "categories": [
+    "health_wellbeing"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/juju35/ha-care-panel",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/juju35/ha-care-panel/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
