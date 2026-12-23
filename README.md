@@ -289,7 +289,7 @@ The panel is made of ES modules in `src/care-panel/` (the drawings in `art.js` a
 ### Releasing
 
 1. Set the version in `custom_components/care_panel/manifest.json`, `custom_components/care_panel/const.py`, `src/care-panel/core.js` (`CARE_PANEL_VERSION`), `package.json` and `package-lock.json`, and add its section to `CHANGELOG.md`
-2. Merge the `feat` or `fix` pull request: the Release workflow builds `care_panel.zip`, tags and publishes it
+2. Merge to `main`, then run the Release workflow by hand (`gh workflow run release.yml`): it builds `care_panel.zip`, tags and publishes it
 
 ## Translations
 
