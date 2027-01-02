@@ -1,6 +1,6 @@
 {
   "name": "ha-care-panel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Home Assistant integration and panel to watch over someone who lives alone, without a camera: last movement, inactivity alerts, outings, medication and trends.",
   "private": true,
   "type": "module",
