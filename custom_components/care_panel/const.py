@@ -1,7 +1,7 @@
 """Constants for the Care Panel integration."""
 
 DOMAIN = "care_panel"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 # Files served by the integration, and the sidebar panel (its own path, so the frontend's panel route never shadows
 # the files)

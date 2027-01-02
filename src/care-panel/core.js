@@ -8,7 +8,7 @@
  * English is built in; the other languages are loaded on demand from /care_panel/i18n/<lang>.json.
  */
 
-export const CARE_PANEL_VERSION = "1.0.0";
+export const CARE_PANEL_VERSION = "1.0.1";
 export const CP_TABS = ["today", "home", "trends", "medication", "contacts", "settings"];
 export const CP_ACCENT = "#7c5a8d";
 
